@@ -1,4 +1,5 @@
-@base = http://localhost:3000
+# @base = http://localhost:3000
+@base = https://workiz-payments-production.up.railway.app
 
 # The token is taken automatically from the "login" request below.
 # Just run "Login: correct" once, then every other request works.
