@@ -1,0 +1,31 @@
+@base = http://localhost:3000
+
+### Health
+GET {{base}}/health
+
+### Login: wrong format (expect 400)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "bad", "password": "" }
+
+### Login: wrong password (expect 401)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "tech@workiz.com", "password": "nope" }
+
+### Login: correct (copy the token from the response)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "tech@workiz.com", "password": "Workiz123!" }
+
+### Who am I? (paste the token after Bearer)
+@token = PASTE_TOKEN_HERE
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{base}}/auth/logout
+Authorization: Bearer {{token}}
