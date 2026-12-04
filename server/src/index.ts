@@ -1,13 +1,14 @@
 import express from "express";
+import { redis } from "./redis";
 
 const app = express();
-app.use(express.json()); // lets us read JSON bodies, e.g. { "email": "..." }
+app.use(express.json());
 
-app.get("/health", (_req, res) => {
-  res.json({ ok: true });
+app.get("/health", async (_req, res) => {
+  const pong = await redis.ping(); // Redis replies "PONG" if it's alive
+  res.json({ ok: true, redis: pong });
 });
 
-// Railway gives us PORT in production; locally we use 3000
 const port = Number(process.env.PORT) || 3000;
 app.listen(port, "0.0.0.0", () =>
   console.log(`Server running on port ${port}`),
