@@ -2,6 +2,7 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import { redis } from "./redis";
 import { authRouter } from "./auth/auth.routes";
+import { paymentsRouter } from "./payments/payments.routes";
 
 const app = express();
 app.use(express.json());
@@ -12,7 +13,7 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/auth", authRouter); // all auth routes live under /auth
-
+app.use("/payments", paymentsRouter);
 // Unknown route
 app.use((_req, res) => {
   res.status(404).json({ error: "Not found" });

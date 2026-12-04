@@ -1,5 +1,12 @@
 @base = http://localhost:3000
 
+# The token is taken automatically from the "login" request below.
+# Just run "Login: correct" once, then every other request works.
+@token = {{login.response.body.token}}
+
+# Change the last digit to make a NEW payment; keep it the same to test a RETRY
+@idemKey = 11111111-1111-4111-8111-111111111112
+
 ### Health
 GET {{base}}/health
 
@@ -15,17 +22,76 @@ Content-Type: application/json
 
 { "email": "tech@workiz.com", "password": "nope" }
 
-### Login: correct (copy the token from the response)
+### Login: correct (run this first!)
+# @name login
 POST {{base}}/auth/login
 Content-Type: application/json
 
 { "email": "tech@workiz.com", "password": "Workiz123!" }
 
-### Who am I? (paste the token after Bearer)
-@token = PASTE_TOKEN_HERE
+### Who am I?
 GET {{base}}/auth/me
 Authorization: Bearer {{token}}
 
-### Logout
+### ================= PAYMENTS =================
+
+### Card payment
+POST {{base}}/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: {{idemKey}}
+
+{
+  "method": "card",
+  "amountCents": 12550,
+  "customerName": "Dana Cohen",
+  "cardNumber": "4242 4242 4242 4242",
+  "expiry": "12/28",
+  "cvv": "123"
+}
+
+### Check payment (uses a different key)
+POST {{base}}/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 22222222-2222-4222-8222-222222222222
+
+{
+  "method": "check",
+  "amountCents": 30000,
+  "customerName": "Matt Clark",
+  "routingNumber": "011000015",
+  "accountNumber": "000123456789",
+  "checkNumber": "1042"
+}
+
+### Invalid payment (expect 400 with an error per field)
+POST {{base}}/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: 33333333-3333-4333-8333-333333333333
+
+{
+  "method": "card",
+  "amountCents": 50,
+  "customerName": "1",
+  "cardNumber": "4242 4242 4242 4241",
+  "expiry": "11/26",
+  "cvv": "12"
+}
+
+### List all payments
+GET {{base}}/payments
+Authorization: Bearer {{token}}
+
+### List: only failed card payments
+GET {{base}}/payments?method=card&status=failed
+Authorization: Bearer {{token}}
+
+### Stats (from 0 = all time; the app will send real dates)
+GET {{base}}/payments/stats?from=0&to=9999999999999&tz=Asia/Jerusalem
+Authorization: Bearer {{token}}
+
+### Logout (run this LAST: it deletes your token)
 POST {{base}}/auth/logout
 Authorization: Bearer {{token}}
