@@ -1,12 +1,6 @@
 import { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../auth/AuthProvider";
 import { ApiError } from "../api/client";
@@ -53,56 +47,53 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      {/* Scrolls the focused field above the keyboard, with room for the Login button */}
+      <KeyboardAwareScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        bottomOffset={120}
       >
-        <ScrollView
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-        >
-          <View style={styles.logo}>
-            <Text style={styles.logoText}>WORKIZ</Text>
-          </View>
-          <Text style={styles.title}>Welcome back</Text>
-          <Text style={styles.subtitle}>Sign in to collect payments</Text>
+        <View style={styles.logo}>
+          <Text style={styles.logoText}>WORKIZ</Text>
+        </View>
+        <Text style={styles.title}>Welcome back</Text>
+        <Text style={styles.subtitle}>Sign in to collect payments</Text>
 
-          <TextField
-            placeholder="Your business email"
-            value={email}
-            onChangeText={setEmail}
-            error={errors.email}
-            autoCapitalize="none"
-            autoCorrect={false}
-            keyboardType="email-address"
-            textContentType="emailAddress"
-            autoComplete="email"
-            returnKeyType="next"
-          />
-          <TextField
-            placeholder="Password"
-            value={password}
-            onChangeText={setPassword}
-            error={errors.password}
-            secure
-            textContentType="password"
-            autoComplete="password"
-            returnKeyType="go"
-            onSubmitEditing={handleLogin}
-          />
+        <TextField
+          placeholder="Your business email"
+          value={email}
+          onChangeText={setEmail}
+          error={errors.email}
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType="email-address"
+          textContentType="emailAddress"
+          autoComplete="email"
+          returnKeyType="next"
+        />
+        <TextField
+          placeholder="Password"
+          value={password}
+          onChangeText={setPassword}
+          error={errors.password}
+          secure
+          textContentType="password"
+          autoComplete="password"
+          returnKeyType="go"
+          onSubmitEditing={handleLogin}
+        />
 
-          {errors.form ? (
-            <Text style={styles.formError}>{errors.form}</Text>
-          ) : null}
+        {errors.form ? (
+          <Text style={styles.formError}>{errors.form}</Text>
+        ) : null}
 
-          <Button
-            title="Login"
-            onPress={handleLogin}
-            loading={loading}
-            style={{ marginTop: spacing.sm }}
-          />
-        </ScrollView>
-      </KeyboardAvoidingView>
+        <Button
+          title="Login"
+          onPress={handleLogin}
+          loading={loading}
+          style={{ marginTop: spacing.sm }}
+        />
+      </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 }

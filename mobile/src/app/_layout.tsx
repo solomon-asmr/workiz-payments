@@ -16,7 +16,7 @@ import {
   Poppins_700Bold,
 } from "@expo-google-fonts/poppins";
 import { AuthProvider, useAuth } from "../auth/AuthProvider";
-
+import { KeyboardProvider } from "react-native-keyboard-controller";
 // Keep the splash screen up until fonts and the saved session are ready
 SplashScreen.preventAutoHideAsync();
 
@@ -70,11 +70,13 @@ function RootNavigator() {
 
 export default function RootLayout() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <StatusBar style="dark" />
-        <RootNavigator />
-      </AuthProvider>
-    </QueryClientProvider>
+    <KeyboardProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <StatusBar style="dark" />
+          <RootNavigator />
+        </AuthProvider>
+      </QueryClientProvider>
+    </KeyboardProvider>
   );
 }
