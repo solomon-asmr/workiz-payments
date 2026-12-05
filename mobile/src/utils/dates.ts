@@ -31,6 +31,9 @@ export function dayKey(date: Date): string {
 
 export type RangePreset = "today" | "week" | "month";
 
+/** Reports also allow "all time" and a custom from/to range. */
+export type ReportRange = RangePreset | "all" | "custom";
+
 export const RANGE_LABELS: Record<RangePreset, string> = {
   today: "Today",
   week: "7 days",

@@ -143,7 +143,14 @@ export default function HomeScreen() {
 
             {/* Needs attention: failed payments (like Workiz's "Needs Attention" card) */}
             {s!.failedCount > 0 && (
-              <Pressable onPress={() => router.push("/reports?status=failed")}>
+              <Pressable
+                onPress={() =>
+                  router.push({
+                    pathname: "/reports",
+                    params: { status: "failed", range: preset },
+                  })
+                }
+              >
                 <Card style={styles.attention}>
                   <View style={styles.bell}>
                     <Ionicons
