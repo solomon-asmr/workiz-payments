@@ -66,3 +66,31 @@ export function listPayments(filters: PaymentFilters = {}) {
 export function getStats(from: number, to: number, tz: string) {
   return api<Stats>(`/payments/stats${toQuery({ from, to, tz })}`);
 }
+/** What the app sends to create a payment (full numbers go to the server once, never stored). */
+export type CreatePaymentBody =
+  | {
+      method: "card";
+      amountCents: number;
+      customerName: string;
+      cardNumber: string;
+      expiry: string;
+      cvv: string;
+    }
+  | {
+      method: "check";
+      amountCents: number;
+      customerName: string;
+      routingNumber: string;
+      accountNumber: string;
+      checkNumber: string;
+      manuallyCorrected: boolean;
+    };
+
+export function createPayment(body: CreatePaymentBody, idempotencyKey: string) {
+  return api<{ payment: Payment }>("/payments", {
+    method: "POST",
+    body,
+    headers: { "Idempotency-Key": idempotencyKey },
+    timeoutMs: 20_000, // payments are slow on purpose (simulated latency)
+  });
+}
