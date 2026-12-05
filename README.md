@@ -2,12 +2,12 @@
 
 A small React Native app that a field technician uses to collect card and check payments, backed by a Node.js + Redis server.
 
-|                      |                                                                                                                                  |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| 📱 **Android APK**   | {https://expo.dev/accounts/yenesew7/projects/workiz-payments/builds/6fbce2ae-897e-44c1-8ae4-0e63503f5b38}                        |
-| 🌐 **API (Railway)** | {https://workiz-payments-production.up.railway.app} — health check: `{https://workiz-payments-production.up.railway.app}/health` |
-| 🎥 **Demo video**    | {VIDEO_LINK}                                                                                                                     |
-| 🔑 **Login**         | `tech@workiz.com` / `Workiz123!`                                                                                                 |
+|                                                  |                                                                                                                                                                                                                                 |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📱 **Android APK**                               | [Install from Expo](https://expo.dev/accounts/yenesew7/projects/workiz-payments/builds/6fbce2ae-897e-44c1-8ae4-0e63503f5b38) · [Download from GitHub Releases](https://github.com/solomon-asmr/workiz-payments/releases/latest) |
+| 🌐 **API (Railway)**                             | {https://workiz-payments-production.up.railway.app} — health check: `{https://workiz-payments-production.up.railway.app}/health`                                                                                                |
+| [Watch on YouTube](https://youtu.be/cnybyAsycC8) |
+| 🔑 **Login**                                     | `tech@workiz.com` / `Workiz123!`                                                                                                                                                                                                |
 
 ---
 
